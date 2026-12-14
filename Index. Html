@@ -1,201 +1,88 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polling Seismik 3D Menui Kepulauan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poling Survei Seismik 3D - Menui Kepulauan</title>
 <style>
+:root{--blue:#1266d5;--red:#d93636;--ink:#172033;--muted:#667085;--bg:#f3f6fb}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#edf3f7;
-  color:#183447;
-}
-header{
-  background:#075985;
-  color:white;
-  text-align:center;
-  padding:30px 15px;
-}
-header h1{margin:0 0 10px}
-.container{
-  max-width:600px;
-  margin:25px auto;
-  padding:15px;
-}
-.card{
-  background:white;
-  padding:22px;
-  border-radius:16px;
-  box-shadow:0 3px 15px #0001;
-}
-input,textarea{
-  width:100%;
-  padding:13px;
-  margin:7px 0 15px;
-  border:1px solid #ccd9df;
-  border-radius:9px;
-  font-size:16px;
-}
-button{
-  width:100%;
-  padding:17px;
-  border:0;
-  border-radius:12px;
-  color:white;
-  font-size:19px;
-  font-weight:bold;
-  margin:7px 0;
-  cursor:pointer;
-}
-.setuju{background:#0878d1}
-.tidak{background:#dc3434}
-.reason{
-  display:block;
-  margin:12px 0;
-  font-size:14px;
-}
-.reason input{width:auto;margin-right:8px}
-.note{
-  background:#edf7fc;
-  padding:12px;
-  border-radius:9px;
-  font-size:13px;
-}
-footer{text-align:center;padding:20px;color:#617785}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#073b82,#1675df);color:white;padding:30px 18px;text-align:center}
+header h1{font-size:clamp(22px,5vw,34px);margin:0 0 10px}
+header p{margin:0;line-height:1.5;opacity:.95}
+main{max-width:760px;margin:22px auto;padding:0 14px}
+.panel{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #15294b12}
+.notice{border-left:5px solid #e0a126;background:#fff8e8;padding:12px 14px;border-radius:8px;color:#684b12;line-height:1.5;font-size:14px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:9px;font-size:16px;background:#fff}
+textarea{min-height:85px;resize:vertical}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+button{border:0;border-radius:10px;padding:15px 12px;font-size:17px;font-weight:700;color:white;cursor:pointer}
+.yes{background:var(--blue)}.no{background:var(--red)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:16px;border-radius:12px;background:#f5f7fb;text-align:center}
+.stat strong{display:block;font-size:28px;margin-bottom:4px}
+.blue{color:var(--blue)}.red{color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:480px){.choices{grid-template-columns:1fr}.panel{padding:16px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>POLLING MASYARAKAT</h1>
-<h2>SEISMIK 3D MENUI KEPULAUAN</h2>
-<p>Suara dan aspirasi masyarakat Menui Kepulauan</p>
+  <h1>POLING SURVEI SEISMIK 3D</h1>
+  <p>Perairan Menui Kepulauan</p>
+  <p>Suara masyarakat untuk menyampaikan pandangan secara terbuka dan bertanggung jawab.</p>
 </header>
-
-<div class="container">
-<div class="card">
-
-<h2>Identitas Responden</h2>
-
-<label>NIK (16 digit)</label>
-<input id="nik" inputmode="numeric"
-maxlength="16" placeholder="Masukkan NIK">
-
-<label>Nama Lengkap</label>
-<input id="nama" placeholder="Nama lengkap">
-
-<label>Nama Desa</label>
-<input id="desa" placeholder="Nama desa">
-
-<hr>
-
-<h3>Apakah Anda setuju adanya survei seismik 3D di perairan Menui Kepulauan?</h3>
-
-<button class="setuju" onclick="pilih('SETUJU')">
-🔵 SETUJU
-</button>
-
-<button class="tidak" onclick="pilih('TIDAK SETUJU')">
-🔴 TIDAK SETUJU
-</button>
-
-<div id="alasan" style="display:none">
-<h3>Alasan Anda</h3>
-
-<label class="reason">
-<input type="radio" name="reason"
-value="Mengetahui potensi sumber daya alam daerah">
-Mengetahui potensi sumber daya alam daerah.
-</label>
-
-<label class="reason">
-<input type="radio" name="reason"
-value="Membuka peluang kerja masyarakat lokal">
-Membuka peluang kerja masyarakat lokal.
-</label>
-
-<label class="reason">
-<input type="radio" name="reason"
-value="Mendorong pembangunan daerah">
-Mendorong pembangunan daerah.
-</label>
-
-<label class="reason">
-<input type="radio" name="reason"
-value="Mendukung penelitian dengan perlindungan lingkungan">
-Mendukung penelitian dengan perlindungan lingkungan.
-</label>
-
-<label class="reason">
-<input type="radio" name="reason"
-value="Khawatir terhadap ekosistem laut dan nelayan">
-Khawatir terhadap ekosistem laut dan nelayan.
-</label>
-
-<label class="reason">
-<input type="radio" name="reason"
-value="Belum mendapat informasi yang cukup">
-Belum mendapat informasi yang cukup.
-</label>
-
-<label>Alasan tambahan (opsional)</label>
-<textarea id="tambahan"
-placeholder="Tuliskan pendapat Anda"></textarea>
-
-<button class="setuju" onclick="kirim()">
-KIRIM PILIHAN
-</button>
-</div>
-
-<div id="pesan"></div>
-
-<div class="note">
-Polling ini bertujuan menghimpun pendapat masyarakat.
-Hasil harus disertai informasi yang transparan dan
-tidak menggantikan konsultasi resmi.
-</div>
-
-</div>
-</div>
-
-<footer>
-Menui Kepulauan • Suara Masyarakat
-</footer>
-
+<main>
+  <section class="panel">
+    <div class="notice"><b>Perhatian:</b> Halaman ini masih berupa tampilan awal/demo. Suara belum dikirim atau disimpan ke server. Jangan masukkan NIK asli sebelum sistem penyimpanan dan perlindungan data pribadi Supabase selesai dipasang.</div>
+    <h2>Formulir pendapat masyarakat</h2>
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" autocomplete="name" placeholder="Masukkan nama lengkap">
+    <label for="desa">Desa</label>
+    <select id="desa">
+      <option value="">Pilih desa</option>
+      <option>Wawongkolono</option><option>Menui</option><option>Padalaa</option>
+      <option>Masadian</option><option>Ulunipa</option><option>Matano</option>
+      <option>Moahino</option><option> lainnya</option>
+    </select>
+    <label for="nik">NIK (jangan isi NIK asli pada versi demo)</label>
+    <input id="nik" inputmode="numeric" maxlength="16" placeholder="Versi demo: kosongkan dahulu">
+    <label for="alasan">Alasan atau pertimbangan</label>
+    <select id="alasan">
+      <option value="">Pilih alasan</option>
+      <option>Mendukung kajian potensi dan peluang ekonomi daerah</option>
+      <option>Mendukung dengan syarat perlindungan lingkungan dan nelayan</option>
+      <option>Menolak karena khawatir terhadap ekosistem laut</option>
+      <option>Menolak karena khawatir terhadap mata pencaharian masyarakat</option>
+      <option>Belum memiliki informasi yang cukup</option>
+      <option>Alasan lainnya</option>
+    </select>
+    <label for="catatan">Catatan tambahan (opsional)</label>
+    <textarea id="catatan" placeholder="Tuliskan pendapat atau saran..."></textarea>
+    <div class="choices">
+      <button class="yes" onclick="demoVote('SETUJU')">SETUJU</button>
+      <button class="no" onclick="demoVote('TIDAK SETUJU')">TIDAK SETUJU</button>
+    </div>
+    <p class="small">Pilihan ini hanya menampilkan simulasi pada perangkat. Belum menjadi suara resmi dan tidak dihitung sebagai hasil poling masyarakat.</p>
+  </section>
+  <section class="panel">
+    <h2>Hasil poling</h2>
+    <div class="notice">Hasil nyata akan ditampilkan setelah database online dihubungkan. Angka di bawah hanya contoh tampilan dan bukan hasil suara masyarakat.</div>
+    <div class="result" style="margin-top:14px">
+      <div class="stat"><strong class="blue">—</strong>SETUJU</div>
+      <div class="stat"><strong class="red">—</strong>TIDAK SETUJU</div>
+    </div>
+  </section>
+</main>
+<footer>Poling pendapat masyarakat • Menui Kepulauan</footer>
 <script>
-let pilihan = "";
-
-function pilih(v){
-  pilihan = v;
-  document.getElementById("alasan").style.display="block";
-  document.getElementById("pesan").innerHTML =
-  "<p>Pilihan Anda: <b>"+v+"</b></p>";
-}
-
-function kirim(){
-  let nik=document.getElementById("nik").value.trim();
-  let nama=document.getElementById("nama").value.trim();
-  let desa=document.getElementById("desa").value.trim();
-  let alasan=document.querySelector(
-    'input[name="reason"]:checked'
-  );
-
-  if(!/^[0-9]{16}$/.test(nik)){
-    alert("NIK harus 16 angka.");
-    return;
-  }
-  if(!nama || !desa || !pilihan || !alasan){
-    alert("Lengkapi semua data dan pilih alasan.");
-    return;
-  }
-
-  alert("Tampilan polling sudah berjalan. Database Supabase belum dihubungkan. Belum ada suara yang tersimpan.");
-
+function demoVote(pilihan){
+  alert("Ini masih mode demo. Pilihan " + pilihan + " belum disimpan. Hubungkan Supabase terlebih dahulu agar suara dapat direkam dan dihitung secara online.");
 }
 </script>
-
 </body>
 </html>
